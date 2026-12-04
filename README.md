@@ -16,6 +16,7 @@ your own base, without redistributing anyone else's data.
 | `lists/common-passwords.txt` | 189,816 | `seeds/base.txt` with the built-in rule presets |
 | `lists/endpoints.txt` | 6,524 | `seeds/endpoints.txt` × `rules/web.rule` |
 | `lists/usernames.txt` | 1,221 | `seeds/names.txt` × `rules/users.rule` |
+| `lists/keyboard.txt` | 1,091 | keyboard walks (`gen --keyboard`) |
 | `lists/pins-4.txt` | 10,000 | mask `?d?d?d?d` |
 | `lists/pins-6.txt` | 1,000,000 | mask `?d?d?d?d?d?d` |
 | `lists/alnum-5.txt` | 4,569,760 | mask `?l?l?l?l?d` |
@@ -40,6 +41,13 @@ cram gen --base seeds/base.txt      --rulefile rules/common.rule -o lists/passwo
 cram gen --base seeds/endpoints.txt --rulefile rules/web.rule    -o lists/endpoints.txt
 cram gen --base seeds/names.txt     --rulefile rules/users.rule  -o lists/usernames.txt
 cram gen --mask "?d?d?d?d?d?d" -o lists/pins-6.txt
+cram gen --keyboard --min 4 --maxlen 12 -o lists/keyboard.txt
+```
+
+cram can also build a wordlist straight from a target site:
+
+```
+cram crawl https://target.example --depth 1 --min 4 --lower -o site-words.txt
 ```
 
 To reach the scale of the big public lists, point cram at a larger base of your
